@@ -6,6 +6,13 @@ These are the loops (and later, the graphs) that compose skills from
 [`crossr-skills`](https://github.com/sycamore-hq/crossr-skills) by name.
 This remote does not own skill text. It is pinned from a harness lockfile.
 
+Work on this remote is tracked on the board, not in a file here: Linear, team
+[Sycamore HQ (SYC)](https://linear.app/scull7/team/SYC/overview). Loop law names
+no tracking product and requires no particular access channel — the harness
+requires a board and each project discloses which one it uses and how to reach it
+(harness `HARNESS-SPEC.md` §3.2). A conductor card that spells out one vendor's
+CLI is stale.
+
 **Extract in progress (split-03).** Tree copied from `sycamore-hq/crossr-skills`.
 The catalog still ships these files until dual-publish. See [MIGRATION.md](MIGRATION.md).
 

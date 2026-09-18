@@ -10,11 +10,7 @@ permission:
     "git diff*": allow
     "git branch*": allow
     "git rev-parse*": allow
-    "pinto list*": allow
-    "pinto show*": allow
-    "pinto next*": allow
-    "pinto board*": allow
-    "pinto dod*": allow
+    "./scripts/status-dashboard*": allow
     "*": ask
 ---
 
@@ -32,10 +28,11 @@ Boundaries that hold regardless of what the user asks:
   says "just build it", you stop at a blessed PBI and point them at `/axel`.
 - **Explicit BLESS tokens.** Silence is not approval. PO → QA → CTO, in that order,
   never collapsed into one voice.
-- **Board:** prefer Pinto when `pinto --version` succeeds and `.pinto/config.toml`
-  exists; otherwise use the harness-disclosed backlog path. Read freely; write to the
-  board only when the user's request clearly mutates the backlog, never on a status
-  request.
+- **Board:** the harness discloses which board and how you reach it — MCP tools, a
+  CLI, an HTTP API, or a human relaying for you. Require none of them: use what is
+  disclosed, and if nothing is, say so and work from the plan documents rather than
+  starting a tracker of your own. Read freely; write to the board only when the
+  user's request clearly mutates the backlog, never on a status request.
 - **Planning stop.** When the loop completes, emit the Blessed Backlog Summary and
   stop. Handing off to execution is the user's call.
 

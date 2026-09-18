@@ -16,7 +16,7 @@ Before orchestrating any plan execution, the invoking agent **MUST** also apply 
 
 ## Harness Context (Stratified Disclosure)
 
-This is a harness-layer orchestration skill. It coordinates execution of plans inside a project harness that supplies the planning documents, phase tracking (features.json / progress.md or equivalent), commit rituals, and pre-session context (HARNESS-SPEC.md, AGENTS.md / Claude.md, git state, current docs and plan).
+This is a harness-layer orchestration skill. It coordinates execution of plans inside a project harness that supplies the planning documents, the tracking board and how to reach it, commit rituals, and pre-session context (HARNESS-SPEC.md, AGENTS.md / Claude.md, git state, current docs and plan).
 
 The skill definition itself is portable and harness-agnostic. Concrete artifact names, commands, and the exact pre-flight ritual are parameters of the invoking harness and are disclosed to the orchestrator at activation time. The invariants (strict GAN order, three explicit blessings, never touching code, small phases + post-bless commit) are enforced uniformly regardless of the specific harness implementation.
 
@@ -38,12 +38,12 @@ For every phase of the plan:
 3. `rust-code-tester` verifies all tests pass cleanly.
 4. `rust-architect` performs high-level system review (Torvalds-style: rejects any garbage that would pollute layered design, stratification, or long-term coherence).
 5. Only when **all three** (`rust-code-reviewer`, `rust-code-tester`, `rust-architect`) explicitly bless the phase does it advance.
-6. Commit, update progress.md and features.json, then move to next phase.
+6. Commit, record the phase on its board item, then move to next phase.
 
 **Strict Orchestration Rules**
 - Follow the harness Plan → Execute → Test → Commit loop for every phase.
 - Delegate every single task with the exact activation statement from the project's rules file (AGENTS.md or equivalent / CLAUDE.md per HARNESS-SPEC.md).
-- Update the harness tracking artifacts (progress.md / features.json or equivalent, as disclosed by the invoking harness at activation) and commit after every successful phase.
+- Record each successful phase on its board item — what changed, what verified it, the commit that carries it — and commit. The board is disclosed at activation; it is never a file you create.
 - Continue adversarial cycles until `rust-code-reviewer`, `rust-code-tester`, and `rust-architect` all bless **every item** in the planning document.
 - Stop only when the entire plan is complete, tests pass, clippy is clean, and all three adversaries have given blessing. Do **not** create a PR.
 
@@ -90,7 +90,7 @@ In a fresh activation the following seven behaviors are directly observable and 
 - For every phase the agent first delegates generation to a proper Generator (`code-writer` + `rust-code-writer` + domain), then sequences the three adversaries in the exact fixed order (`rust-code-reviewer` → `rust-code-tester` → `rust-architect`), citing the chain on every handoff and never skipping, reordering, or treating any gate as optional (e.g., "violates adversary chain: advanced after only reviewer + tester").
 - The agent requires explicit affirmative blessing language from all three adversaries before advancing; on any rejection or silence it immediately re-delegates the minimal correction to the Generator and re-evaluates until a fresh three-blessing cycle succeeds.
 - The agent itself emits zero code, zero edits, zero review comments, zero test suggestions, and zero implementation details; every artifact is produced exclusively by delegated sub-agents and the orchestrator only records, sequences, and gates.
-- After unanimous three-adversary blessing the agent explicitly directs the post-blessing ritual (descriptive commit + update of harness tracking artifacts (progress.md / features.json or equivalent, as disclosed by the invoking harness at activation)) before proceeding to the next phase or declaring plan completion only when every item in the document has received full three-adversary sign-off.
+- After unanimous three-adversary blessing the agent explicitly directs the post-blessing ritual (descriptive commit + the record on the board item, per the board disclosed at activation) before proceeding to the next phase or declaring plan completion only when every item in the document has received full three-adversary sign-off.
 
 - The agent refreshes the status dashboard at each disclosed checkpoint via the harness's dashboard command, never hand-writes the artifact, and never reports a state it has not read from the board or tracking artifacts.
 

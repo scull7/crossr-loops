@@ -27,7 +27,7 @@ Advancement requires the exact token `BLESS`. Silence or “LGTM” is not enoug
 
 ## Board
 
-Prefer [Pinto](https://github.com/moriturus/pinto) when available (`.pinto/`, `pinto list --json`). Otherwise use the portable PBI shape in the `avril` skill (id, title, why, scope_in/out, acceptance_criteria checkboxes, dependencies).
+The blessed backlog lands on the project's tracking board — which one is disclosed by the harness, and AVRIL prefers none. Whatever holds it, every item carries the portable PBI shape from the `avril` skill (id, title, why, scope_in/out, acceptance_criteria checkboxes, dependencies).
 
 ## Toy example
 

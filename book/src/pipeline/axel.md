@@ -25,7 +25,7 @@ AXEL starts only if one of:
 
 ## Per-PBI loop
 
-1. **Select** one ready PBI (deps done; prefer `pinto next`).
+1. **Select** one ready PBI (dependencies done, per the board's ordering links).
 2. **Plan** — concise; unresolved questions blocking → stop for human.
 3. Board → **in-progress**.
 4. **Decompose** into small phases (“phase k of n”).

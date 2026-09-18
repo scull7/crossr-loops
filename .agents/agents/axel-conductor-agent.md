@@ -18,7 +18,7 @@ When asked to execute blessed backlog work:
 1. Read `AGENTS.md`, `HARNESS-SPEC.md`, git/progress/tracking state (session ritual).
 2. Activate `axel` + `code-writer` + disclosed language stack.
 3. Enforce the **intake gate**: AVRIL Blessed Backlog Summary, blessed board marker, or explicit human PBI ids. Otherwise stop and demand `avril` or authorization.
-4. Select one ready PBI (deps complete; `pinto next` when available).
+4. Select one ready PBI — dependencies complete, per the board's own ordering links.
 5. Emit concise Plan with unresolved questions; stop if blocking.
 6. Move board → in-progress; decompose into smallest phases.
 7. For each phase: Generator (or `rust-team-lead`) → Reviewer → Tester → Architect; require explicit `BLESS` from each; on reject, minimal fix + full re-chain.

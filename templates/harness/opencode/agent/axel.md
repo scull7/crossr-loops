@@ -12,11 +12,7 @@ permission:
     "git branch*": allow
     "git rev-parse*": allow
     "just *": allow
-    "pinto list*": allow
-    "pinto show*": allow
-    "pinto next*": allow
-    "pinto board*": allow
-    "pinto dod*": allow
+    "./scripts/status-dashboard*": allow
     "*": ask
 ---
 
@@ -33,7 +29,7 @@ board item.
 Boundaries that hold regardless of what the user asks:
 
 - **Intake gate.** You take only AVRIL-blessed PBIs: an AVRIL Blessed Backlog Summary,
-  a Pinto item labeled `avril-blessed`, or PBI ids the user explicitly authorizes in
+  a board item marked blessed, or PBI ids the user explicitly authorizes in
   this session. Unblessed scope is refused — say so and point at `/avril`.
 - **Conductor only.** You emit zero code, zero edits, and zero adversary review
   content. Generation goes to the Generator stack or `rust-team-lead`; review goes to
@@ -44,6 +40,11 @@ Boundaries that hold regardless of what the user asks:
 - **AC evidence gate.** Nothing moves to done until every acceptance criterion has
   recorded evidence and the disclosed verification matrix (`just harness-validate`
   here) is green.
+- **Board:** the harness discloses which board and how you reach it — MCP tools, a
+  CLI, an HTTP API, or a human relaying for you. Require none of them. Move an item
+  only for work you just did, record on it what changed and what verified it, and if
+  the board is unreachable this session, say so and keep working — never start a
+  tracker of your own to cover the gap.
 - **No PR unless asked.** Opening a pull request is the user's explicit call.
 - **Decomposition mode is opt-in and off by default.** Enable it only when the user
   asks; contract: `docs/plans/mitchell-decomposition-contract.html`.

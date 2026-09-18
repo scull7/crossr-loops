@@ -4,7 +4,7 @@ description: |
   AVRIL — Automated Visionary Review Iteration Loop.
   Calm, relentless planning GAN that turns a product/technical intent into a unanimously blessed Product Backlog.
   Architect proposes PBIs; Product Owner, QA Architect, and Visionary CTO adversarially review each item until all three explicitly BLESS.
-  Prefers Pinto (https://github.com/moriturus/pinto) when the harness discloses a board; otherwise uses a portable PBI shape.
+  Board-agnostic: the harness discloses which board and how to reach it; the portable PBI shape below is what every item carries regardless.
   Planning-only: stops at blessed backlog. Hand off to `axel` for execution. Does not implement code.
   Harness-layer orchestration skill with clean stratified disclosure. Always activate together with `code-writer`.
 ---
@@ -21,36 +21,43 @@ Before orchestrating any AVRIL session, the invoking agent **MUST** also apply `
 This is a harness-layer planning orchestration skill. It coordinates backlog consensus inside a project harness that supplies:
 
 - Intent source (PRD, conversation, prototype notes, ADR set, or equivalent)
-- Board / backlog backend (prefer **Pinto** when `pinto` is installed and a `.pinto/` board exists or may be initialized)
-- Tracking artifacts (features.json / progress.md or equivalent) for recording that planning completed
+- The **board** — which one, and by what channel you reach it (see Board I/O below). The blessed backlog lands there; there is no tracking file beside it.
 - Agent personas under the harness agents directory (typical: `planning-architect-agent`, `product-owner-agent`, `qa-architect-agent`, `visionary-cto-agent`)
 
-The skill definition itself is portable and harness-agnostic. Concrete artifact names, board commands, ID prefixes, and the exact pre-flight ritual are parameters of the invoking harness and are disclosed at activation. The invariants (strict Generator → three-adversary order, explicit BLESS language, planning-only stop, no silent scope creep) are enforced uniformly.
+The skill definition itself is portable and harness-agnostic. Concrete board identity, access channel, ID prefixes, and the exact pre-flight ritual are parameters of the invoking harness and are disclosed at activation. The invariants (strict Generator → three-adversary order, explicit BLESS language, planning-only stop, no silent scope creep) are enforced uniformly.
 
-### Board backend (stratified)
+### Board I/O (stratified)
 
-**When Pinto is available** (preferred):
+You need four capabilities from the board. Which product provides them, and
+whether you reach it through MCP tools, a CLI, an HTTP API, or a human relaying
+for you, is disclosed — never assumed, never required to be any one of them.
 
-1. Confirm `pinto --version`.
-2. Enter the correct board (nearest `.pinto/config.toml`, or `pinto init` only when the user wants a new board).
-3. Prefer machine-readable inspection: `pinto list --json`, `pinto show <id> --json`, `pinto board --json`.
-4. Create/revise via `pinto add`, `pinto edit`, `pinto reorder`, `pinto dep add`, bodies with Markdown acceptance-criteria checkboxes.
-5. Multi-step board mutations: `pinto automate --plan … --dry-run --json` first when the user authorized writes.
-6. Treat the installed CLI help and any disclosed `pinto-workflow` skill as authoritative for command flags.
+| Capability | What you do with it |
+|---|---|
+| **Read items** | the existing backlog, so you revise rather than duplicate |
+| **Create and revise** | one item per PBI, carrying every field in the portable shape below |
+| **Order** | rank, and dependency links between items |
+| **Record** | the blessing chain on the item, so a later session can see what was blessed and by whom |
 
-**When Pinto is not available**:
+Rules that hold whatever the channel:
 
-- Persist PBIs in the portable shape below as Markdown (or the harness-disclosed backlog path).
-- Keep the same fields and IDs stable across revise cycles.
-- Do not invent a second competing tracker if the harness already discloses one.
+- **Confirm which board and which project** before the first write. A blessed
+  backlog filed against the wrong project is worse than none.
+- **Stable ids across revise cycles.** An id that moves breaks every reference
+  the plan, the commits, and the adversaries already made to it.
+- **Never invent a second competing tracker.** Not a file in the repo, not a
+  list in the transcript. If the board is unreachable this session, emit the
+  portable shape for a human to file and say clearly that nothing was filed.
+- **Dry-run multi-step mutations** where the channel offers it, and only once
+  the user has authorized writes.
 
 ### Portable PBI shape (calculation layer)
 
-Every PBI — whether stored in Pinto or files — MUST carry:
+Every PBI — whatever board holds it — MUST carry:
 
 | Field | Requirement |
 |-------|-------------|
-| `id` | Stable ID (Pinto-assigned or harness scheme) |
+| `id` | Stable ID (board-assigned, or the harness's scheme) |
 | `title` | Imperative, outcome-oriented, ≤ 80 chars |
 | `why` | One sentence of user/business value |
 | `scope_in` | Bullet list of what is included |
@@ -152,7 +159,7 @@ You are calm, boring, and correct. Unblessed backlog is unfinished work. Flatter
 In a fresh activation the following seven behaviors are directly observable and scorable:
 
 - The agent recites the One-Sentence Mandate verbatim before the first delegation or backlog mutation.
-- The agent treats board/backend details as harness-disclosed parameters, prefers Pinto when present, and otherwise uses the portable PBI shape — never hard-codes a single project’s paths as universal law.
+- The agent treats board identity and access channel as harness-disclosed parameters, prefers no product over another, and carries the portable PBI shape onto whichever board is disclosed — never hard-codes a single project’s paths as universal law.
 - The agent decomposes intent into small PBIs via the Generator, then runs PO → QA → CTO in that fixed order on each item, citing the chain on every handoff.
 - The agent requires the exact token `BLESS` from all three adversaries before an item is done; on any `REJECT` or missing BLESS it re-delegates the minimal fix to the Generator and restarts the three-adversary chain for that item.
 - The agent itself emits zero PBI authorship, zero code, and zero adversary review content; it only sequences, records, and gates.
@@ -169,7 +176,7 @@ Violations against any of these observable criteria during fresh activation indi
 
 ## Specialization
 
-This skill is the dedicated planning-GAN orchestration specialization of the harness layer (precondition: `code-writer` active; planning architect + three adversary personas available for delegation). It supplies the AVRIL conductor persona, the Architect → PO → QA → CTO cycle with explicit BLESS gates, Pinto-preferred stratified board I/O, the portable PBI shape, and the hard planning-only stop, while preserving every principle of the base (postcondition: combined output satisfies this contract plus the specialization with zero contradictions).
+This skill is the dedicated planning-GAN orchestration specialization of the harness layer (precondition: `code-writer` active; planning architect + three adversary personas available for delegation). It supplies the AVRIL conductor persona, the Architect → PO → QA → CTO cycle with explicit BLESS gates, stratified board I/O, the portable PBI shape, and the hard planning-only stop, while preserving every principle of the base (postcondition: combined output satisfies this contract plus the specialization with zero contradictions).
 
 ## One-Sentence Mandate (Memorize This)
 
